@@ -1,0 +1,1 @@
+"""Business modules (modular monolith)."""

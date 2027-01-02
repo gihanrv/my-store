@@ -1,0 +1,118 @@
+"""Canonical seed data for roles, permissions, and business settings."""
+
+from __future__ import annotations
+
+from app.core.enums import RoleCode, TaxMode
+
+PERMISSIONS: list[tuple[str, str]] = [
+    ("users:read", "View users"),
+    ("users:write", "Create/update users"),
+    ("roles:assign", "Assign roles"),
+    ("customers:read", "View customers"),
+    ("customers:write", "Create/update customers"),
+    ("customers:import", "Import customers"),
+    ("customers:export", "Export customers"),
+    ("products:read", "View products"),
+    ("products:write", "Create/update products"),
+    ("products:cost:read", "View purchase costs"),
+    ("inventory:read", "View inventory"),
+    ("inventory:adjust", "Adjust stock"),
+    ("sales:read", "View sales"),
+    ("sales:write", "Create/finalize sales"),
+    ("sales:cancel", "Cancel sales"),
+    ("payments:write", "Record payments"),
+    ("payments:reconcile", "Reconcile payments"),
+    ("refunds:write", "Create refunds"),
+    ("invoices:read", "View invoices"),
+    ("invoices:resend", "Resend invoice emails"),
+    ("expenses:read", "View expenses"),
+    ("expenses:write", "Record expenses"),
+    ("reports:operational:read", "View operational reports"),
+    ("reports:financial:read", "View financial reports"),
+    ("reports:export", "Export reports"),
+    ("audit:read", "View audit logs"),
+    ("settings:read", "View business settings"),
+    ("settings:write", "Update business settings"),
+    ("auth_codes:generate", "Generate discount/refund codes"),
+    ("auth_codes:read", "View authorization code metadata"),
+]
+
+ROLE_DEFINITIONS: list[tuple[str, str, str]] = [
+    (RoleCode.SYSTEM_OWNER.value, "System Owner", "Full system administration"),
+    (RoleCode.ADMIN.value, "Administrator", "Operations administration"),
+    (RoleCode.FRONT_DESK.value, "Front Desk", "Point-of-sale and customer service"),
+    (RoleCode.ACCOUNTANT.value, "Accountant", "Financial reconciliation and reporting"),
+    (RoleCode.CUSTOMER.value, "Customer", "Self-service access to own data"),
+]
+
+# Permission codes granted per role (SYSTEM_OWNER gets all)
+ROLE_PERMISSIONS: dict[str, set[str]] = {
+    RoleCode.SYSTEM_OWNER.value: {code for code, _ in PERMISSIONS},
+    RoleCode.ADMIN.value: {
+        "users:read",
+        "users:write",
+        "customers:read",
+        "customers:write",
+        "customers:import",
+        "customers:export",
+        "products:read",
+        "products:write",
+        "products:cost:read",
+        "inventory:read",
+        "inventory:adjust",
+        "sales:read",
+        "sales:write",
+        "sales:cancel",
+        "payments:write",
+        "refunds:write",
+        "invoices:read",
+        "invoices:resend",
+        "reports:operational:read",
+        "settings:read",
+        "auth_codes:generate",
+        "auth_codes:read",
+    },
+    RoleCode.FRONT_DESK.value: {
+        "customers:read",
+        "customers:write",
+        "products:read",
+        "inventory:read",
+        "sales:read",
+        "sales:write",
+        "payments:write",
+        "refunds:write",
+        "invoices:read",
+    },
+    RoleCode.ACCOUNTANT.value: {
+        "customers:read",
+        "sales:read",
+        "payments:reconcile",
+        "refunds:write",
+        "invoices:read",
+        "expenses:read",
+        "expenses:write",
+        "reports:operational:read",
+        "reports:financial:read",
+        "reports:export",
+        "products:cost:read",
+    },
+    RoleCode.CUSTOMER.value: {
+        "invoices:read",
+        "sales:read",
+        "customers:read",
+    },
+}
+
+BUSINESS_SETTINGS: list[tuple[str, str, str]] = [
+    ("business_legal_name", "Cerridwen Spiritual Healing Academy", "Legal name on invoices"),
+    ("business_address", "112 Bernard Soysa Mawatha, Colombo 00500", "Business address"),
+    ("business_phone", "076 728 0424", "Primary phone / WhatsApp"),
+    ("business_phone_alt", "+94 112 368 805", "Alternate phone"),
+    ("business_email", "cerridwenhealing@gmail.com", "Public business email"),
+    ("tax_mode", TaxMode.INCLUSIVE_NO_BREAKDOWN.value, "Tax display mode"),
+    ("currency_code", "LKR", "Primary currency"),
+    ("invoice_number_prefix", "CSHA", "Invoice number prefix"),
+    ("timezone", "Asia/Colombo", "Reporting timezone"),
+    ("app_public_url", "https://app.cerridwenhealing.com", "SPA URL"),
+    ("api_public_url", "https://api.cerridwenhealing.com", "API URL"),
+]
