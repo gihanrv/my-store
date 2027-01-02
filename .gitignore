@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+backend/.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/coverage/
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+# Keep provider lockfiles committed for reproducible CI:
+# .terraform.lock.hcl
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Test / local
+.local/
+test-results/
+playwright-report/
+locust_*.csv
+
+# Build artifacts
+backend/build/
+backend/dist/
+*.zip
+frontend-dist.tgz

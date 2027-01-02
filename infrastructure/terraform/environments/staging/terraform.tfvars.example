@@ -1,0 +1,13 @@
+aws_region   = "ap-southeast-1"
+project_name = "csha"
+environment  = "staging"
+github_org   = "YOUR_GITHUB_ORG"
+github_repo  = "online-shop"
+
+# Keep false until lambda zip artifacts exist and AWS apply is explicitly authorized.
+enable_compute     = false
+api_package_path   = "../../../backend/dist/lambda-api.zip"
+worker_package_path = "../../../backend/dist/lambda-api.zip"
+
+aurora_min_acu = 0
+aurora_max_acu = 1
